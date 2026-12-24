@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little World For Bubu ❤️</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --wine: #3b1028;
+            --rose: #a84368;
+            --pink: #f4b7c8;
+            --cream: #fff5ed;
+            --gold: #e8c58c;
+            --text: #fff6f4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(ellipse at top, #69233f 0%, transparent 55%),
+                linear-gradient(145deg, #170c1c, #351126 55%, #180d1c);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .18;
+            background-image:
+                radial-gradient(#fff 1px, transparent 1px);
+            background-size: 42px 42px;
+            z-index: 0;
+        }
+
+        .screen {
+            position: relative;
+            z-index: 1;
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            padding: 45px 20px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: appear .8s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .small-heading {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: clamp(38px, 8vw, 65px);
+            line-height: 1.15;
+            margin: 15px 0;
+        }
+
+        h1 span {
+            color: var(--pink);
+        }
+
+        h2 {
+            font-size: 29px;
+            color: var(--gold);
+        }
+
+        p {
+            max-width: 520px;
+            font-size: 15px;
+            line-height: 1.9;
+            color: #f7dfe7;
+        }
+
+        .main-sticker {
+            width: 190px;
+            max-width: 65%;
+            object-fit: contain;
+            margin: 15px auto;
+            filter: drop-shadow(0 12px 25px #0005);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .small-sticker {
+            width: 105px;
+            margin: 18px;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 15px 29px;
+            border: 1px solid #f6c6d3;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #f3b4c7, #d8789b);
+            color: #40132a;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .3px;
+            cursor: pointer;
+            box-shadow: 0 8px 28px #df70954d;
+            transition: .3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 35px #df709580;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            width: 100%;
+            max-width: 520px;
+            margin: 25px auto;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 17px;
+            border: 3px solid #ffffff26;
+            box-shadow: 0 10px 25px #0005;
+            transition: transform .35s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.04) rotate(-1deg);
+        }
+
+        .gallery img:last-child {
+            grid-column: 1 / -1;
+            height: 220px;
+        }
+
+        .letter-box {
+            width: 100%;
+            max-width: 540px;
+            padding: 30px 24px;
+            margin: 20px 0;
+            border: 1px solid #f4b7c84a;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #ffffff15, #ffffff08);
+            box-shadow: 0 15px 45px #0003;
+            backdrop-filter: blur(12px);
+        }
+
+        .letter-box p {
+            white-space: pre-line;
+            text-align: left;
+            margin: 0;
+            color: #fff0ed;
+            line-height: 2;
+        }
+
+        .final-card {
+            max-width: 580px;
+            padding: 32px 24px;
+            margin: 20px auto;
+            border: 1px solid #e8c58c66;
+            border-radius: 25px;
+            background: linear-gradient(145deg, #ffffff15, #ffffff06);
+            box-shadow: 0 15px 55px #0005;
+        }
+
+        .final-card p {
+            margin: 14px auto;
+        }
+
+        .gold-text {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        .final-signature {
+            margin-top: 25px;
+            color: var(--pink);
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-style: italic;
+        }
+
+        .heart {
+            position: fixed;
+            z-index: 2;
+            bottom: -30px;
+            pointer-events: none;
+            animation: rise 5s linear forwards;
+        }
+
+        @keyframes rise {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .divider {
+            width: 65px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 20px auto;
+        }
+
+        @media (max-width: 480px) {
+            .screen {
+                padding: 35px 17px;
+            }
+
+            .gallery {
+                gap: 9px;
+            }
+
+            .gallery img {
+                height: 155px;
+            }
+
+            .gallery img:last-child {
+                height: 180px;
+            }
+
+            .letter-box,
+            .final-card {
+                padding: 23px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars"></div>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="birthdaySong" loop>
+        <source src="assets/music/tum-se-hi.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- SCREEN 1: WELCOME -->
+
+    <section id="welcome" class="screen active">
+
+        <div class="small-heading">
+            A LITTLE WORLD MADE WITH LOVE
+        </div>
+
+        <img src="assets/stickers/dudu.jpeg"
+             class="main-sticker"
+             alt="Dudu">
+
+        <h1>
+            Hey Bubu...
+            <br>
+            <span>My favourite human ❤️</span>
+        </h1>
+
+        <div class="divider"></div>
+
+        <p>
+            Somewhere in this little corner of the internet,
+            there's a world that belongs only to you.
+            <br><br>
+            A little collection of memories, smiles,
+            love and everything that makes you special.
+        </p>
+
+        <p class="gold-text">
+            Ready, birthday girl?
+        </p>
+
+        <button onclick="startSurprise()">
+            Enter Your Little World 🎁
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 2: BIRTHDAY -->
+
+    <section id="birthday" class="screen">
+
+        <div class="small-heading">
+            TODAY IS YOUR DAY
+        </div>
+
+        <img src="assets/stickers/birthday.gif"
+             class="main-sticker"
+             alt="Birthday celebration">
+
+        <h1>
+            Happy Birthday
+            <br>
+            <span>My Bubu! ❤️</span>
+        </h1>
+
+        <div class="divider"></div>
+
+        <p>
+            To the girl who makes ordinary days
+            feel a little more magical...
+            <br><br>
+            I hope this new chapter brings you
+            endless happiness, beautiful surprises,
+            peaceful moments and all the love
+            your heart can hold.
+        </p>
+
+        <button onclick="showScreen('memories')">
+            Let's Relive Our Memories 📸
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 3: MEMORIES -->
+
+    <section id="memories" class="screen">
+
+        <div class="small-heading">
+            LITTLE MOMENTS, BIG FEELINGS
+        </div>
+
+        <h1>
+            Our Little World
+            <span>💗</span>
+        </h1>
+
+        <p>
+            Seven pictures. Countless memories.
+            One person who makes them special.
+        </p>
+
+        <div class="gallery">
+
+            <img src="assets/photos/photo1.jpeg" alt="Memory 1">
+            <img src="assets/photos/photo2.jpeg" alt="Memory 2">
+            <img src="assets/photos/photo3.jpeg" alt="Memory 3">
+            <img src="assets/photos/photo4.jpeg" alt="Memory 4">
+            <img src="assets/photos/photo5.jpeg" alt="Memory 5">
+            <img src="assets/photos/photo6.jpeg" alt="Memory 6">
+            <img src="assets/photos/photo7.jpeg" alt="Memory 7">
+
+        </div>
+
+        <img src="assets/stickers/hearts.gif"
+             class="small-sticker"
+             alt="Hearts">
+
+        <p class="gold-text">
+            And if I could, I'd relive every beautiful moment.
+        </p>
+
+        <button onclick="showScreen('letter')">
+            Something From My Heart 💌
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 4: LOVE LETTER -->
+
+    <section id="letter" class="screen">
+
+        <div class="small-heading">
+            A LITTLE LETTER FOR YOU
+        </div>
+
+        <img src="assets/stickers/dudu-kiss.gif"
+             class="main-sticker"
+             alt="Dudu and Bubu">
+
+        <h1>
+            Dear Bubu,
+            <span>💌</span>
+        </h1>
+
+        <div class="letter-box">
+
+            <p>
+My favourite person,
+
+I don't know if I can ever put into words
+how special you are to me.
+
+But I hope you know that your smile,
+your little ways, your presence
+and even the smallest moments with you
+mean more to me than you realise.
+
+Life isn't always going to be perfect.
+There will be busy days, difficult moments
+and days when things don't go as planned.
+
+But through all of it,
+I hope we keep choosing each other,
+keep laughing together,
+keep growing together
+and keep making beautiful memories.
+
+You deserve a lifetime of happiness,
+and I genuinely wish to see you achieve
+everything your heart dreams of.
+
+Never stop being the wonderful person you are.
+
+With all my love,
+❤️
+            </p>
+
+        </div>
+
+        <button onclick="showScreen('final')">
+            One Last Thing, Bubu... ✨
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 5: FINAL SURPRISE -->
+
+    <section id="final" class="screen">
+
+        <div class="small-heading">
+            MY FAVOURITE CHAPTER
+        </div>
+
+        <img src="assets/stickers/dudu-hug.gif"
+             class="main-sticker"
+             alt="Dudu hugging Bubu">
+
+        <h1>
+            Forever My Bubu
+            <span>❤️</span>
+        </h1>
+
+        <div class="final-card">
+
+            <h2>
+                A little wish for you...
+            </h2>
+
+            <div class="divider"></div>
+
+            <p>
+                If I could wish a thousand things
+                for you today, I'd wish for a thousand
+                reasons for you to smile.
+            </p>
+
+            <p>
+                I'd wish for your dreams to come true,
+                for your worries to become lighter,
+                for your heart to always feel loved,
+                and for life to surprise you
+                in the most beautiful ways.
+            </p>
+
+            <p>
+                I hope you never forget how precious
+                you are, how much you matter,
+                and how deserving you are
+                of every beautiful thing in this world.
+            </p>
+
+            <p>
+                And selfishly, I hope I get to be
+                beside you for countless birthdays,
+                countless adventures,
+                countless silly conversations
+                and countless little moments
+                that become our favourite memories.
+            </p>
+
+            <div class="divider"></div>
+
+            <h2 class="gold-text">
+                Here's to you, Bubu!
+            </h2>
+
+            <p>
+                Keep smiling. Keep shining.
+                Keep being YOU.
+            </p>
+
+            <p>
+                Today, tomorrow and in every chapter
+                that life writes for us...
+                you will always have a special place
+                in my heart.
+            </p>
+
+            <div class="final-signature">
+                Happy Birthday, My Bubu! ❤️
+            </div>
+
+            <p class="gold-text">
+                Tum Se Hi... 🎶
+            </p>
+
+        </div>
+
+        <button onclick="celebrate()">
+            One More Hug For You 🤗
+        </button>
+
+        <p style="font-size:12px; opacity:.7;">
+            Made with endless love, just for you.
+        </p>
+
+    </section>
+
+
+    <script src="js/script.js"></script>
+
+    <script>
+        // Extra floating hearts for the birthday experience.
+        function createBirthdayHeart() {
+
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+
+            const symbols = ["❤️", "💗", "💕", "✨", "💖"];
+
+            heart.innerHTML =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (14 + Math.random() * 18) + "px";
+
+            heart.style.animationDuration =
+                (4 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createBirthdayHeart, 850);
+    </script>
+
+</body>
+</html>
