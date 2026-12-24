@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>A Little World For Bubu ❤️</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="stars"></div>
+
+    <!-- BACKGROUND MUSIC -->
+
+    <audio id="birthdaySong" loop>
+        <source
+            src="assets/music/tum-se-hi.mp3"
+            type="audio/mpeg">
+    </audio>
+
+
+    <!-- SCREEN 1: WELCOME -->
+
+    <section id="welcome" class="screen active">
+
+        <div class="small-heading">
+            A LITTLE SURPRISE FOR SOMEONE SPECIAL
+        </div>
+
+        <img
+            src="assets/stickers/dudu.png"
+            class="main-sticker"
+            alt="Dudu">
+
+        <h1>
+            Hey Bubu...
+            <br>
+            <span>❤️</span>
+        </h1>
+
+        <p>
+            I made a little world just for you.
+            Are you ready to enter?
+        </p>
+
+        <button onclick="startSurprise()">
+            Open Your Surprise 🎁
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 2: BIRTHDAY -->
+
+    <section id="birthday" class="screen">
+
+        <img
+            src="assets/stickers/birthday.gif"
+            class="main-sticker"
+            alt="Birthday celebration">
+
+        <h1>
+            Happy Birthday
+            <br>
+            <span>Shruti ❤️</span>
+        </h1>
+
+        <p>
+            Today is all about you, Bubu!
+            You deserve all the happiness
+            this world has to offer.
+        </p>
+
+        <button onclick="showScreen('memories')">
+            Our Memories 📸
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 3: PHOTO GALLERY -->
+
+    <section id="memories" class="screen">
+
+        <h1>Our Little World 💗</h1>
+
+        <p>
+            Seven pictures, countless memories.
+        </p>
+
+        <div class="gallery">
+
+            <img src="assets/photos/photo1.jpg"
+                 alt="Memory 1">
+
+            <img src="assets/photos/photo2.jpg"
+                 alt="Memory 2">
+
+            <img src="assets/photos/photo3.jpg"
+                 alt="Memory 3">
+
+            <img src="assets/photos/photo4.jpg"
+                 alt="Memory 4">
+
+            <img src="assets/photos/photo5.jpg"
+                 alt="Memory 5">
+
+            <img src="assets/photos/photo6.jpg"
+                 alt="Memory 6">
+
+            <img src="assets/photos/photo7.jpg"
+                 alt="Memory 7">
+
+        </div>
+
+        <img
+            src="assets/stickers/flowers.png"
+            class="small-sticker"
+            alt="Flowers">
+
+        <button onclick="showScreen('letter')">
+            A Letter For You 💌
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 4: LOVE LETTER -->
+
+    <section id="letter" class="screen">
+
+        <img
+            src="assets/stickers/dudu-kiss.gif"
+            class="main-sticker"
+            alt="Dudu and Bubu">
+
+        <h1>
+            Dear Bubu 💌
+        </h1>
+
+        <div class="letter-box">
+
+            <p>
+                My favourite person,
+
+                There are so many things I want
+                to tell you today.
+
+                This little space is waiting
+                for a special message from my heart.
+
+                I'll fill it with all the words
+                I want you to remember.
+
+                ❤️
+            </p>
+
+        </div>
+
+        <button onclick="showScreen('final')">
+            One Last Surprise ✨
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 5: FINAL SURPRISE -->
+
+    <section id="final" class="screen">
+
+        <img
+            src="assets/stickers/dudu-hug.gif"
+            class="main-sticker"
+            alt="Dudu hugging Bubu">
+
+        <h1>
+            Forever My Bubu
+            <span>❤️</span>
+        </h1>
+
+        <p>
+            No matter how many birthdays come,
+            I hope I get to celebrate every
+            single one with you.
+        </p>
+
+        <h2>
+            Tum Se Hi... 🎶
+        </h2>
+
+        <p>
+            Happy Birthday, Shruti!
+        </p>
+
+        <button onclick="celebrate()">
+            Send More Love 💗
+        </button>
+
+    </section>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
